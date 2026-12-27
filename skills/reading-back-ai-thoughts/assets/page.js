@@ -4,6 +4,7 @@
   const builds = JSON.parse(document.getElementById('builds').textContent);
   const app = document.getElementById('app'), stage = document.getElementById('stage');
   let player = null;
+  const mixed = new Set(builds.flatMap(b => b.tools ?? [])).size > 1;   // which AI matters only when there are two
 
   function list() {
     const ul = el('ul');
@@ -12,7 +13,7 @@
       a.href = `#/${b.id}`;
       a.append(el('b', '', b.name));
       if (b.opening) a.append(el('span', 'about', b.opening.title));
-      a.append(el('span', '', `${dateRange(b.from, b.to)}. ${[plural(b.steps, 'step'), plural(b.messages, 'message'), ...(b.agents ? [plural(b.agents, 'agent')] : [])].join(', ')}.`));
+      a.append(el('span', '', `${dateRange(b.from, b.to)}. ${[plural(b.steps, 'step'), plural(b.messages, 'message'), ...(b.agents ? [plural(b.agents, 'agent')] : [])].join(', ')}.${mixed ? ` Built with ${b.tools.join(' and ')}.` : ''}`));
       li.append(a); ul.append(li);
     }
     app.replaceChildren(el('h1', '', 'What happened while the AI was building'), ul);

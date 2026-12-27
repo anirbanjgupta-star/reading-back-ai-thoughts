@@ -1,15 +1,15 @@
 ---
 name: reading-back-ai-thoughts
-description: Turns this computer's Claude Code recordings into one HTML page that plays each past build as a glowing 3D constellation - every step a star, every part of the project a cloud, with the prompts, agents and errors in the order they happened. Use when the user types /reading-back-ai-thoughts or asks to replay, play back, visualise or show how Claude built a project, to see what the AI did during a build, or to update the story or captions of such a replay. Do NOT use for summarising or searching past conversations, resuming a session, usage or cost reports, git history charts, or watching a session that is still running.
+description: Turns this computer's Claude Code and Codex recordings into one HTML page that plays each past build as a glowing 3D constellation - every step a star, every part of the project a cloud, with the prompts, agents and errors in the order they happened. Use when the user types /reading-back-ai-thoughts or asks to replay, play back, visualise or show how Claude, Codex or "the AI" built a project, to see what the AI did during a build, or to update the story or captions of such a replay. Do NOT use for summarising or searching past conversations, resuming a session, usage or cost reports, git history charts, or watching a session that is still running.
 argument-hint: "[project name]"
 allowed-tools: Bash(node "${CLAUDE_SKILL_DIR}/scripts/replay.mjs" *)
 ---
 
 # Reading back AI thoughts
 
-One script reads the recordings Claude Code already keeps on this computer and writes one HTML page. The page opens with a double-click: no server, no install, no network.
+One script reads the recordings Claude Code and Codex already keep on this computer and writes one HTML page. Codex support is experimental: say so when the page contains Codex builds, and ask the user to report anything that looks wrong. The page opens with a double-click: no server, no install, no network.
 
-Script: `node "${CLAUDE_SKILL_DIR}/scripts/replay.mjs"`. It needs Node 18 or later. If `node` is missing, say so, point to https://anirbanjgupta-star.github.io/reading-back-ai-thoughts/install.html#node and stop; installing it is the user's choice.
+Script: `node "${CLAUDE_SKILL_DIR}/scripts/replay.mjs"`. If that variable is not filled in (Codex does not know it), use the full path of the folder this SKILL.md is in. The script reads `~/.claude` and `~/.codex` and writes to `~/reading-back-ai-thoughts`: in a sandbox, ask the user to approve that. It needs Node 18 or later. If `node` is missing, say so, point to https://anirbanjgupta-star.github.io/reading-back-ai-thoughts/install.html#node and stop; installing it is the user's choice.
 
 ## 1. Make the page
 
@@ -23,7 +23,7 @@ Tell the user where the page is (`~/reading-back-ai-thoughts/replay.html`), how 
 
 If they named a project, match it to an id in the output and go to step 2 for that one. Otherwise ask which project deserves a proper story, suggesting "This folder is" if the script printed it. Automatic captions are a fine place to stop.
 
-**When little or nothing is found:** Claude Code deletes terminal conversations after 30 days unless `cleanupPeriodDays` in `~/.claude/settings.json` says otherwise. Explain this; older builds cannot be recovered. Offer to raise the number, and change it only on their yes.
+**When little or nothing is found:** if the script says older Codex recordings are compressed, they need Node 22.15 or later. Claude Code deletes terminal conversations after 30 days unless `cleanupPeriodDays` in `~/.claude/settings.json` says otherwise. Explain this; older builds cannot be recovered. Offer to raise the number, and change it only on their yes.
 
 **When folders are grouped wrongly:** `--split <folder>` counts each folder inside it as its own project. Use it on every later command too.
 
@@ -63,7 +63,7 @@ After the yes, save it as `~/reading-back-ai-thoughts/stories/<project id>.json`
 }
 ```
 
-- `who`: `you`, `claude`, `agents` or `problem` (turns the light red).
+- `who`: `you`, `ai`, `agents` or `problem` (turns the light red).
 - `area`: a part named in `facts`, or `null`.
 - `approved` is `true` only after their yes; otherwise the page says the captions are drafts.
 - Optional `areas`, at most 7: `[{ "name": "Screens", "match": ["src/pages"] }, ..., { "name": "The rest", "match": [] }]`. The last one takes everything unmatched. Use it when folder names mean nothing to an outsider.

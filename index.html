@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reading back AI thoughts: see how your AI built it</title>
-<meta name="description" content="A free skill for Claude Code. It turns the recordings already on your computer into a glowing replay of how each app was built.">
+<meta name="description" content="A free skill for Claude Code and Codex (experimental). It turns the recordings already on your computer into a glowing replay of how each app was built.">
 <meta name="theme-color" content="#050912">
 <meta property="og:title" content="Reading back AI thoughts">
-<meta property="og:description" content="A free skill for Claude Code. It turns the recordings already on your computer into a glowing replay of how each app was built.">
+<meta property="og:description" content="A free skill for Claude Code and Codex (experimental). It turns the recordings already on your computer into a glowing replay of how each app was built.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://anirbanjgupta-star.github.io/reading-back-ai-thoughts/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,9 +21,9 @@
   <div class="wrap">
     <nav aria-label="Main"><a class="brand" href="#top">Reading back AI thoughts</a><span class="navr"><a href="install.html">Install guide</a><a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts">GitHub</a></span></nav>
     <h1 id="top">See what your AI did while it was building.</h1>
-    <p class="lead">You typed a request and got an app. This free skill for Claude Code shows you everything in between, played back as a constellation where every star is one step.</p>
+    <p class="lead">You typed a request and got an app. This free skill shows you everything in between, played back as a constellation where every star is one step.</p>
     <div class="btns"><a class="btn primary" href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts/releases/latest/download/reading-back-ai-thoughts.zip">Download the skill</a><a class="btn ghost" href="install.html">How to install (read this first)</a></div>
-    <p class="meta">Version 1.0 &middot; Free, MIT licence &middot; Needs Claude Code and Node 18 or later</p>
+    <p class="meta"><b>Works with Claude Code and Codex (experimental)</b> &middot; Version 1.1 &middot; Free, MIT licence &middot; Needs Node 18 or later</p>
     <div class="stage"><iframe src="demo.html" title="An example replay: lights moving between clouds of stars while captions explain each moment" tabindex="-1"></iframe></div>
     <p class="caption">An example build, drawn live by the skill itself. Yours will show your own projects.</p>
   </div>
@@ -47,19 +47,19 @@
   <section id="what" role="tabpanel" aria-labelledby="tab-what" class="tabpanel ">
     <div class="wrap narrow">
       <h2>What is it?</h2>
-      <p class="sub">When Claude Code builds something for you, it keeps a recording on your computer. Most people never look at it. This skill turns those recordings into one page you can open, watch and learn from.</p>
-      <p class="sub">You see a list of your past builds. Pick one and it plays: Claude moving from part to part, the moments you stepped in, the helpers it called, the errors it hit and how it recovered.</p>
-      <p class="sub"><b>For whom?</b> Anyone who builds with Claude Code and wants to understand the work, explain it to a colleague, or show that directing an AI takes more than one prompt.</p>
+      <p class="sub">When Claude Code or Codex builds something for you, it keeps a recording on your computer. Most people never look at it. This skill turns those recordings into one page you can open, watch and learn from.</p>
+      <p class="sub">You see a list of your past builds. Pick one and it plays: the AI moving from part to part, the moments you stepped in, the helpers it called, the errors it hit and how it recovered.</p>
+      <p class="sub"><b>For whom?</b> Anyone who builds with an AI coding tool and wants to understand the work, explain it to a colleague, or show that directing an AI takes more than one prompt.</p>
     </div>
   </section>
   <section id="install" role="tabpanel" aria-labelledby="tab-install" class="tabpanel ">
     <div class="wrap">
       <h2>Up and running in three steps</h2>
-      <p class="sub">You need Claude Code and Node. New to Node? The <a href="install.html">install guide</a> takes you through it on Mac, Windows and Linux.</p>
+      <p class="sub">You need Node, and Claude Code or Codex. New to Node? The <a href="install.html">install guide</a> takes you through it on Mac, Windows and Linux.</p>
       <div class="steps">
         <div class="step"><h3>Get Node</h3><p>In a terminal, run <code>node --version</code>. If it answers v18 or higher, you are ready. If not, <a href="install.html#node">install it</a>.</p></div>
-        <div class="step"><h3>Add the skill</h3><p>Run the two commands below, or download it and put the folder in <code>.claude/skills</code>.</p></div>
-        <div class="step"><h3>Run it</h3><p>Start a new Claude Code session and type: <b>Show me how Claude built my projects.</b></p></div>
+        <div class="step"><h3>Add the skill</h3><p>In Claude Code, run the two commands below. For Codex, or by hand, <a href="install.html#skill">see the guide</a>.</p></div>
+        <div class="step"><h3>Run it</h3><p>Start a new session and type: <b>Show me how the AI built my projects.</b></p></div>
       </div>
 <pre><code>claude plugin marketplace add anirbanjgupta-star/reading-back-ai-thoughts
 claude plugin install reading-back-ai-thoughts@reading-back-ai-thoughts</code></pre>
@@ -71,7 +71,7 @@ claude plugin install reading-back-ai-thoughts@reading-back-ai-thoughts</code></
       <p class="sub">One small script reads the recordings and writes one HTML page. No server, no app, nothing left running.</p>
       <div class="grid3">
         <div class="card"><h3>It works with any setup</h3><p>No git, no README, files all in one folder? Every build still plays, with captions made from what happened.</p></div>
-        <div class="card"><h3>It can tell the story</h3><p>Ask, and Claude writes an opening, captions and an ending for a build. It uses your README and commits, or asks you two questions. You approve the words.</p></div>
+        <div class="card"><h3>It can tell the story</h3><p>Ask, and the AI writes an opening, captions and an ending for a build. It uses your README and commits, or asks you two questions. You approve the words.</p></div>
         <div class="card"><h3>It is made to be shown</h3><p>Make a page with a single project, open it full screen, and let people watch.</p></div>
       </div>
       <table aria-label="Keys while a replay plays">
@@ -90,7 +90,7 @@ claude plugin install reading-back-ai-thoughts@reading-back-ai-thoughts</code></
         <div class="card"><h3>What it never holds</h3><p>Your conversations, commands or code. File names are hidden unless you ask for them.</p></div>
         <div class="card"><h3>Before you share</h3><p>The full page lists every project. Ask for a page with only the one you want to show, and watch it through first.</p></div>
       </div>
-      <p class="sub">If you ask for a written story, Claude reads that project&rsquo;s README and commit titles, as in any normal Claude Code session.</p>
+      <p class="sub">If you ask for a written story, your AI tool reads that project&rsquo;s README and commit titles, as in any normal session.</p>
     </div>
   </section>
   <section id="limits" role="tabpanel" aria-labelledby="tab-limits" class="tabpanel ">
@@ -99,19 +99,21 @@ claude plugin install reading-back-ai-thoughts@reading-back-ai-thoughts</code></
       <ul class="limits">
         <li><b>It does not show private reasoning.</b> You see what the AI did, step by step, not its hidden thinking.</li>
         <li><b>It cannot bring back deleted recordings.</b> Claude Code removes terminal conversations after 30 days by default. The install guide shows how to keep them longer.</li>
-        <li><b>It is for Claude Code only.</b> Chats on claude.ai and other AI tools are not included.</li>
+        <li><b>Codex support is experimental.</b> It is built from Codex&rsquo;s published source and tested on sample recordings, not yet on a real Codex user&rsquo;s computer. Please <a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts/issues">say how it goes</a>.</li>
+        <li><b>Only Claude Code and Codex.</b> Chats on claude.ai or ChatGPT, and other coding tools, are not included yet.</li>
         <li><b>It has been tested on a Mac.</b> It is written to work on Windows and Linux too, but nobody has confirmed that yet. Please say how it goes.</li>
-        <li><b>It depends on Claude Code&rsquo;s own recording format.</b> If a future version changes it, the skill will need an update.</li>
+        <li><b>It depends on each tool&rsquo;s own recording format.</b> If a future version changes it, the skill will need an update.</li>
       </ul>
     </div>
   </section>
   <section id="faq" role="tabpanel" aria-labelledby="tab-faq" class="tabpanel ">
     <div class="wrap narrow">
       <h2>Questions</h2>
-      <details><summary>Does it cost anything?</summary><p>The skill is free. Making the page uses no AI. Running it inside Claude Code uses a little of your normal plan, and so does asking Claude to write a story.</p></details>
-      <details><summary>Do I need to know how to code?</summary><p>No. You need Claude Code, and Node, which installs like any other program.</p></details>
+      <details><summary>Does it cost anything?</summary><p>The skill is free. Making the page uses no AI. Running it inside Claude Code or Codex uses a little of your normal plan, and so does asking for a written story.</p></details>
+      <details><summary>Does it work with Codex?</summary><p>Yes, as an experimental feature. If you use both Claude Code and Codex, all your builds appear in one list, each marked with the tool that built it. When both worked on the same project, they play as one build.</p></details>
+      <details><summary>Do I need to know how to code?</summary><p>No. You need Claude Code or Codex, and Node, which installs like any other program.</p></details>
       <details><summary>Where is my page?</summary><p>In a folder called <code>reading-back-ai-thoughts</code> in your home folder. The file is <code>replay.html</code>, and it opens in any current browser.</p></details>
-      <details><summary>Why is a project missing?</summary><p>Its recordings may have been deleted after 30 days, or it had fewer than 15 steps. If several projects sit in one folder, tell Claude to count each folder inside it as its own project.</p></details>
+      <details><summary>Why is a project missing?</summary><p>Its recordings may have been deleted after 30 days, or it had fewer than 15 steps. If several projects sit in one folder, tell the AI to count each folder inside it as its own project.</p></details>
       <details><summary>May I change it or use it at work?</summary><p>Yes. The <a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts/blob/main/LICENSE">MIT licence</a> allows both. Keep the licence text with it.</p></details>
     </div>
   </section>

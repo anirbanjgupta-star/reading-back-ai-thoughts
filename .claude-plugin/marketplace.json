@@ -1,8 +1,8 @@
 {
   "name": "reading-back-ai-thoughts",
   "owner": { "name": "Anirban Gupta" },
-  "description": "Plays back your past Claude Code builds as a glowing 3D constellation, in one HTML page made on your own computer.",
+  "description": "Plays back your past Claude Code and Codex builds as a glowing 3D constellation, in one HTML page made on your own computer.",
   "plugins": [
-    { "name": "reading-back-ai-thoughts", "source": "./", "description": "Plays back your past Claude Code builds as a glowing 3D constellation, in one HTML page made on your own computer." }
+    { "name": "reading-back-ai-thoughts", "source": "./", "description": "Plays back your past Claude Code and Codex builds as a glowing 3D constellation, in one HTML page made on your own computer." }
   ]
 }

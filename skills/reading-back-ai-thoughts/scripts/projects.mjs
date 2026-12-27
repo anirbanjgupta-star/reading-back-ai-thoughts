@@ -1,6 +1,6 @@
 // Works out which project each step belongs to, for any folder layout:
 // - a file belongs to the nearest git repository above it;
-// - without git, to the folder Claude was started in; when that is only a holding folder
+// - without git, to the folder the AI was started in; when that is only a holding folder
 //   (home, Desktop, Documents...), to the folder inside it;
 // - a repository that only holds a "Projects" folder, or a folder named with --split, counts each
 //   folder in it as a project of its own.
@@ -8,11 +8,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { tidy, configDir } from './scan.mjs';
+import { codexDir } from './codex.mjs';
 
 const HOLDING = new Set(['desktop', 'documents', 'downloads', 'code', 'dev', 'src', 'projects', 'repos', 'work', 'workspace', 'github', 'developer', 'sites']);
 export const under = (p, dir) => p === dir || p.startsWith(dir.endsWith('/') ? dir : `${dir}/`);
 
-export function createRoots({ split = [], home = tidy(os.homedir()), config = tidy(configDir()) } = {}) {
+export function createRoots({ split = [], home = tidy(os.homedir()), config = [configDir(), codexDir()] } = {}) {
+  // The tools' own folders are nobody's project, except the working copies of a project Codex keeps there.
+  const own = [config].flat().map(tidy).filter(Boolean), ours = p => own.some(c => under(p, c) && !under(p, `${c}/worktrees`));
   const repos = new Map(), holders = new Map(), splits = split.map(tidy).filter(Boolean);
   const stat = p => { try { return fs.lstatSync(p); } catch { return null; } };
   const holding = d => d === home || d === '/' || /^[A-Za-z]:\/?$/.test(d) || (path.posix.dirname(d) === home && HOLDING.has(path.posix.basename(d).toLowerCase()));
@@ -36,7 +39,7 @@ export function createRoots({ split = [], home = tidy(os.homedir()), config = ti
 
   // The project folder of a path, or '' when it is outside every project. isDir: the path is a folder.
   return function rootOf(p, cwd, isDir = false) {
-    if (!p || under(p, config)) return '';
+    if (!p || ours(p)) return '';
     for (const s of splits) if (under(p, s)) { const c = child(p, s); return c && (isDir || c !== p) ? c : ''; }
     let root = repoOf(isDir ? p : path.posix.dirname(p)) || (cwd && under(p, cwd) ? repoOf(cwd) || cwd : '');
     if (!root) return '';
@@ -62,7 +65,7 @@ export function movedRoots(roots, exists = p => fs.existsSync(p)) {
   return out;
 }
 
-// Puts every conversation with the project most of its steps name. -> Map(root -> [{ main, agents, cut }])
+// Puts every conversation with the project most of its steps name. -> Map(root -> [{ main, agents, cut, tool }])
 export function groupByProject(conversations, rootOf, exists) {
   const out = new Map(), roots = new Set();
   for (const { main, subs } of conversations) for (const s of [main, ...subs]) for (const e of s.steps) {
@@ -80,7 +83,7 @@ export function groupByProject(conversations, rootOf, exists) {
     }
     return c;
   };
-  for (const { main, subs } of conversations) {
+  for (const { main, subs, tool } of conversations) {
     const total = place(main), each = subs.map(s => [s, place(s)]);
     for (const [, c] of each) for (const [r, n] of c) total.set(r, (total.get(r) ?? 0) + n);
     const ranked = [...total].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
@@ -95,7 +98,7 @@ export function groupByProject(conversations, rootOf, exists) {
     for (const e of all) if (e.roots.includes(root) && e.ms > last) last = e.ms;
     for (const e of all) if (e.ms > last && other(e) && e.ms < next) next = e.ms;
     const cut = next === Infinity ? Infinity : main.you.map(y => y.ms).filter(ms => ms > last && ms <= next).sort((a, b) => a - b)[0] ?? next;
-    (out.get(root) ?? out.set(root, []).get(root)).push({ main, agents: agents.filter(a => a.steps[0].ms < cut), cut });
+    (out.get(root) ?? out.set(root, []).get(root)).push({ main, agents: agents.filter(a => a.steps[0].ms < cut), cut, tool });
   }
   return out;
 }

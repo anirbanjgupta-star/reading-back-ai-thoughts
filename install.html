@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install guide: Reading back AI thoughts</title>
-<meta name="description" content="A free skill for Claude Code. It turns the recordings already on your computer into a glowing replay of how each app was built.">
+<meta name="description" content="A free skill for Claude Code and Codex (experimental). It turns the recordings already on your computer into a glowing replay of how each app was built.">
 <meta name="theme-color" content="#050912">
 <meta property="og:title" content="Reading back AI thoughts">
-<meta property="og:description" content="A free skill for Claude Code. It turns the recordings already on your computer into a glowing replay of how each app was built.">
+<meta property="og:description" content="A free skill for Claude Code and Codex (experimental). It turns the recordings already on your computer into a glowing replay of how each app was built.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://anirbanjgupta-star.github.io/reading-back-ai-thoughts/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
   <div class="wrap">
     <nav aria-label="Main"><a class="brand" href="./">Reading back AI thoughts</a><span class="navr"><a href="./">Home</a><a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts">GitHub</a></span></nav>
     <h1>Install guide</h1>
-    <p class="lead">First Node, then the skill, then your first replay. You need <a href="https://code.claude.com/docs/en/setup">Claude Code</a> already installed and used, because it makes the recordings.</p>
+    <p class="lead">First Node, then the skill, then your first replay. It works with <a href="https://code.claude.com/docs/en/setup">Claude Code</a> and, as an experiment, <a href="https://learn.chatgpt.com/docs/codex/cli">Codex</a>. You need one of them already installed and used, because it makes the recordings.</p>
   </div>
 </header>
 <main>
@@ -30,7 +30,7 @@
     <h2><span class="n">1</span>Install Node</h2>
     <p>Node is a free program that runs JavaScript, the language this skill is written in. You may already have it. Open a terminal (<b>Terminal</b> on a Mac, <b>PowerShell</b> on Windows) and type:</p>
 <pre><code>node --version</code></pre>
-    <p>If it answers <b>v18</b> or a higher number, go to step 2. If it says the command is not found, install Node:</p>
+    <p>If it answers <b>v18</b> or a higher number, go to step 2. For Codex, choose v22.15 or higher: Codex can compress its older recordings, and earlier versions of Node cannot open those. If it says the command is not found, install Node:</p>
     <h3>On a Mac</h3>
     <ol>
       <li>Open <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>.</li>
@@ -49,36 +49,43 @@
 <pre><code>winget install OpenJS.NodeJS.LTS</code></pre>
     <h3>On Linux</h3>
     <p>Open <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>, choose <b>Linux</b>, and follow the commands it shows. The version in your system&rsquo;s own package manager can be too old, so check that it is 18 or higher.</p>
-    <div class="note"><b>Then check it.</b> Close the terminal, open a new one and run <code>node --version</code> again. Close and reopen Claude Code too, so that it finds Node.</div>
+    <div class="note"><b>Then check it.</b> Close the terminal, open a new one and run <code>node --version</code> again. Close and reopen Claude Code or Codex too, so that it finds Node.</div>
   </section>
   <section id="skill">
     <h2><span class="n">2</span>Add the skill</h2>
-    <p>Choose one of the two ways.</p>
-    <h3>With two commands</h3>
+    <p>Choose the way that fits you.</p>
+    <h3>Claude Code, with two commands</h3>
     <p>In a terminal, run these one after the other:</p>
 <pre><code>claude plugin marketplace add anirbanjgupta-star/reading-back-ai-thoughts</code></pre>
 <pre><code>claude plugin install reading-back-ai-thoughts@reading-back-ai-thoughts</code></pre>
-    <h3>By hand</h3>
+    <h3>Claude Code, by hand</h3>
     <ol>
       <li><a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts/releases/latest/download/reading-back-ai-thoughts.zip">Download the skill</a> and unzip it. You get a folder called <code>reading-back-ai-thoughts</code>.</li>
       <li>Move that folder into Claude Code&rsquo;s skills folder. Make the <code>skills</code> folder if it is not there.<br>Mac and Linux: <code>~/.claude/skills/</code><br>Windows: <code>%USERPROFILE%\.claude\skills\</code></li>
     </ol>
     <p>On a Mac, the <code>.claude</code> folder is hidden. In Finder press <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>G</kbd> and type <code>~/.claude</code>.</p>
+    <h3>Codex (experimental)</h3>
+    <ol>
+      <li><a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts/releases/latest/download/reading-back-ai-thoughts.zip">Download the skill</a> and unzip it.</li>
+      <li>Move the <code>reading-back-ai-thoughts</code> folder into Codex&rsquo;s skills folder. Make the folders if they are not there.<br>Mac and Linux: <code>~/.agents/skills/</code><br>Windows: <code>%USERPROFILE%\.agents\skills\</code></li>
+      <li>Restart Codex.</li>
+    </ol>
   </section>
   <section id="run">
     <h2><span class="n">3</span>Play your first replay</h2>
-    <p>Start a <b>new</b> Claude Code session and type:</p>
-<pre><code>Show me how Claude built my projects</code></pre>
-    <p>Claude asks before it runs the script, reads your recordings and opens the page in your browser. With years of work this can take a minute or two the first time.</p>
-    <p>Prefer to type the command? Use <code>/reading-back-ai-thoughts:reading-back-ai-thoughts</code> after the two commands above, or <code>/reading-back-ai-thoughts</code> if you added it by hand.</p>
+    <p>Start a <b>new</b> session in Claude Code or Codex and type:</p>
+<pre><code>Show me how the AI built my projects</code></pre>
+    <p>It asks before it runs the script, which reads your recordings and opens the page in your browser. With years of work this can take a minute or two the first time.</p>
+    <p>Prefer to type the command? In Codex, use <code>$reading-back-ai-thoughts</code>. In Claude Code, use <code>/reading-back-ai-thoughts:reading-back-ai-thoughts</code> after the two commands above, or <code>/reading-back-ai-thoughts</code> if you added it by hand.</p>
   </section>
   <section id="trouble">
     <h2>If something is not right</h2>
     <table>
       <tr><th>What you see</th><th>What to do</th></tr>
       <tr><td>node: command not found</td><td>Node is missing, or the terminal was open while you installed it. Close it, open a new one and try again.</td></tr>
-      <tr><td>Claude does not know the skill</td><td>Start a new session. If you added it by hand, check that <code>SKILL.md</code> is directly inside the <code>reading-back-ai-thoughts</code> folder.</td></tr>
+      <tr><td>The AI does not know the skill</td><td>Start a new session. If you added it by hand, check that <code>SKILL.md</code> is directly inside the <code>reading-back-ai-thoughts</code> folder.</td></tr>
       <tr><td>Older projects are missing</td><td>Claude Code deletes terminal conversations after 30 days by default. To keep future ones longer, ask Claude Code to set <code>cleanupPeriodDays</code> to 365 in your settings.</td></tr>
+      <tr><td>Older Codex recordings are compressed</td><td>Install Node 22.15 or later, as in step 1, and run it again.</td></tr>
       <tr><td>The page says it needs WebGL</td><td>Switch on graphics acceleration in your browser&rsquo;s settings, or try another browser.</td></tr>
     </table>
     <p>Still stuck? <a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts/issues">Open an issue on GitHub</a>. Please do not attach your recordings: they contain your private conversations.</p>

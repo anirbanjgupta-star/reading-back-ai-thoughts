@@ -7,7 +7,7 @@ import { under } from './projects.mjs';
 
 export const GAP_S = 180;     // a pause counts as at most this long
 export const MAX_AREAS = 7;
-export const WHO = { you: 0, claude: 1, agents: 2, problem: 3 };
+export const WHO = { you: 0, ai: 1, claude: 1, agents: 2, problem: 3 };
 const byTime = (a, b) => a.ms - b.ms;
 const uniq = () => { const seen = new Set(); return id => (seen.has(id) ? false : (seen.add(id), true)); };
 // Most frequent first; ties in alphabetical order, so a page never changes between runs.
@@ -124,7 +124,7 @@ export function autoStory(name, f, commits, areas = autoAreas(f.steps)) {
   const all = commits.filter(c => c.ms >= from && c.ms <= to).map(c => ({ ms: c.ms, title: cleanTitle(c.title) })).filter(c => c.title && isNew(c.title));
   const good = all.filter(c => !DULL.test(c.title)), pool = good.length >= 4 ? good : all;
   let beats;
-  if (pool.length >= 3) beats = spread(pool).map(c => ({ at: iso(c.ms), who: 'claude', area: null, title: c.title, sub: when(c.ms) }));
+  if (pool.length >= 3) beats = spread(pool).map(c => ({ at: iso(c.ms), who: 'ai', area: null, title: c.title, sub: when(c.ms) }));
   else {
     // No commits to quote: one caption for each day, or each stretch of a short build, saying what went on.
     const days = new Map();
@@ -133,7 +133,7 @@ export function autoStory(name, f, commits, areas = autoAreas(f.steps)) {
     if (groups.length < 4) { const n = Math.min(6, Math.max(1, Math.floor(steps.length / 8))); groups = Array.from({ length: n }, (_, i) => steps.slice(Math.floor(i * steps.length / n), Math.floor((i + 1) * steps.length / n))); }
     beats = spread(groups).map(g => {
       const area = areas[count(g.map(e => slot(e.at)))[0][0]].name, k = count(g.map(e => e.k))[0][0];
-      return { at: iso(g[0].ms), who: k === KIND.agent ? 'agents' : 'claude', area, title: `${DOING[k]}: ${area}`, sub: `${when(g[0].ms)}, ${g.length} step${g.length === 1 ? '' : 's'}` };
+      return { at: iso(g[0].ms), who: k === KIND.agent ? 'agents' : 'ai', area, title: `${DOING[k]}: ${area}`, sub: `${when(g[0].ms)}, ${g.length} step${g.length === 1 ? '' : 's'}` };
     });
   }
   return { name, approved: false, auto: true, areas, opening: null, outcome: null, beats: [{ at: iso(from), who: 'you', area: null, title: 'The build starts', sub: when(from) }, ...beats] };
@@ -154,7 +154,7 @@ export function storyProblem(s) {
     for (const [i, b] of s.beats.entries()) {
       const n = `caption ${i + 1}`;
       if (!isObj(b) || typeof b.at !== 'string' || Number.isNaN(Date.parse(b.at))) return `${n}: "at" must be a date and time`;
-      if (!Object.hasOwn(WHO, b.who)) return `${n}: "who" must be you, claude, agents or problem`;
+      if (!Object.hasOwn(WHO, b.who)) return `${n}: "who" must be you, ai, agents or problem`;
       if (!str(b.title) || !str(b.sub)) return `${n}: "title" and "sub" are both needed, up to 300 characters`;
       if (b.area != null && s.areas && !s.areas.some(a => a.name === b.area)) return `${n}: "${b.area}" is not one of the areas`;
     }

@@ -1,0 +1,7 @@
+/* The player without its controls: a picture that moves, with the captions centred under it. */
+html,body{margin:0;background:#02050b;overflow:hidden}
+.rp .rp-top,.rp .rp-ctl{display:none}
+.rp .rp-low{left:20px;right:20px;bottom:16px;text-align:center}
+.rp .rp-cap h2{font-size:24px;font-weight:600;margin:0 0 4px}
+.rp .rp-cap p{font-size:16px;margin:0 auto;color:#d6c6a4}
+@media(max-width:560px){.rp .rp-cap h2{font-size:19px}.rp .rp-cap p{font-size:14px}}

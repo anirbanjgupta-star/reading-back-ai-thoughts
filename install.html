@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install guide: Reading back AI thoughts</title>
+<meta name="description" content="A free skill for Claude Code. It turns the recordings already on your computer into a glowing replay of how each app was built.">
+<meta name="theme-color" content="#050912">
+<meta property="og:title" content="Reading back AI thoughts">
+<meta property="og:description" content="A free skill for Claude Code. It turns the recordings already on your computer into a glowing replay of how each app was built.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://anirbanjgupta-star.github.io/reading-back-ai-thoughts/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050912'/%3E%3Cg stroke='%23f0b765' stroke-width='1.4'%3E%3Cpath d='M8 21l7-11 9 5-6 9z' fill='none'/%3E%3C/g%3E%3Cg fill='%23ffe3b3'%3E%3Ccircle cx='8' cy='21' r='2.2'/%3E%3Ccircle cx='15' cy='10' r='3'/%3E%3Ccircle cx='24' cy='15' r='2.2'/%3E%3Ccircle cx='18' cy='24' r='1.8'/%3E%3C/g%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero slim">
+  <div class="wrap">
+    <nav aria-label="Main"><a class="brand" href="./">Reading back AI thoughts</a><span class="navr"><a href="./">Home</a><a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts">GitHub</a></span></nav>
+    <h1>Install guide</h1>
+    <p class="lead">First Node, then the skill, then your first replay. You need <a href="https://code.claude.com/docs/en/setup">Claude Code</a> already installed and used, because it makes the recordings.</p>
+  </div>
+</header>
+<main>
+<div class="wrap narrow guide">
+  <section id="node">
+    <h2><span class="n">1</span>Install Node</h2>
+    <p>Node is a free program that runs JavaScript, the language this skill is written in. You may already have it. Open a terminal (<b>Terminal</b> on a Mac, <b>PowerShell</b> on Windows) and type:</p>
+<pre><code>node --version</code></pre>
+    <p>If it answers <b>v18</b> or a higher number, go to step 2. If it says the command is not found, install Node:</p>
+    <h3>On a Mac</h3>
+    <ol>
+      <li>Open <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>.</li>
+      <li>Keep the version marked <b>LTS</b>. Lower on the page, click <b>macOS Installer (.pkg)</b>.</li>
+      <li>Open the downloaded file and click through the installer.</li>
+    </ol>
+    <p>If you use Homebrew, this does the same:</p>
+<pre><code>brew install node</code></pre>
+    <h3>On Windows</h3>
+    <ol>
+      <li>Open <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>.</li>
+      <li>Keep the version marked <b>LTS</b>. Lower on the page, click <b>Windows Installer (.msi)</b>.</li>
+      <li>Open the downloaded file, keep the suggested choices and finish.</li>
+    </ol>
+    <p>Or, in PowerShell:</p>
+<pre><code>winget install OpenJS.NodeJS.LTS</code></pre>
+    <h3>On Linux</h3>
+    <p>Open <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>, choose <b>Linux</b>, and follow the commands it shows. The version in your system&rsquo;s own package manager can be too old, so check that it is 18 or higher.</p>
+    <div class="note"><b>Then check it.</b> Close the terminal, open a new one and run <code>node --version</code> again. Close and reopen Claude Code too, so that it finds Node.</div>
+  </section>
+  <section id="skill">
+    <h2><span class="n">2</span>Add the skill</h2>
+    <p>Choose one of the two ways.</p>
+    <h3>With two commands</h3>
+    <p>In a terminal, run these one after the other:</p>
+<pre><code>claude plugin marketplace add anirbanjgupta-star/reading-back-ai-thoughts</code></pre>
+<pre><code>claude plugin install reading-back-ai-thoughts@reading-back-ai-thoughts</code></pre>
+    <h3>By hand</h3>
+    <ol>
+      <li><a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts/releases/latest/download/reading-back-ai-thoughts.zip">Download the skill</a> and unzip it. You get a folder called <code>reading-back-ai-thoughts</code>.</li>
+      <li>Move that folder into Claude Code&rsquo;s skills folder. Make the <code>skills</code> folder if it is not there.<br>Mac and Linux: <code>~/.claude/skills/</code><br>Windows: <code>%USERPROFILE%\.claude\skills\</code></li>
+    </ol>
+    <p>On a Mac, the <code>.claude</code> folder is hidden. In Finder press <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>G</kbd> and type <code>~/.claude</code>.</p>
+  </section>
+  <section id="run">
+    <h2><span class="n">3</span>Play your first replay</h2>
+    <p>Start a <b>new</b> Claude Code session and type:</p>
+<pre><code>Show me how Claude built my projects</code></pre>
+    <p>Claude asks before it runs the script, reads your recordings and opens the page in your browser. With years of work this can take a minute or two the first time.</p>
+    <p>Prefer to type the command? Use <code>/reading-back-ai-thoughts:reading-back-ai-thoughts</code> after the two commands above, or <code>/reading-back-ai-thoughts</code> if you added it by hand.</p>
+  </section>
+  <section id="trouble">
+    <h2>If something is not right</h2>
+    <table>
+      <tr><th>What you see</th><th>What to do</th></tr>
+      <tr><td>node: command not found</td><td>Node is missing, or the terminal was open while you installed it. Close it, open a new one and try again.</td></tr>
+      <tr><td>Claude does not know the skill</td><td>Start a new session. If you added it by hand, check that <code>SKILL.md</code> is directly inside the <code>reading-back-ai-thoughts</code> folder.</td></tr>
+      <tr><td>Older projects are missing</td><td>Claude Code deletes terminal conversations after 30 days by default. To keep future ones longer, ask Claude Code to set <code>cleanupPeriodDays</code> to 365 in your settings.</td></tr>
+      <tr><td>The page says it needs WebGL</td><td>Switch on graphics acceleration in your browser&rsquo;s settings, or try another browser.</td></tr>
+    </table>
+    <p>Still stuck? <a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts/issues">Open an issue on GitHub</a>. Please do not attach your recordings: they contain your private conversations.</p>
+  </section>
+</div>
+  <section class="like" id="like">
+    <div class="wrap">
+      <h2>If you like this</h2>
+      <div class="two">
+        <div class="card"><h3>Star it on GitHub</h3><p>It takes one click, and it helps other people find the skill.</p><a class="btn dark" href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts">&#9733; Star this repository</a></div>
+        <div class="card notchtalk"><h3>Then meet NotchTalk</h3><p>My other free tool: a teleprompter that lives in your MacBook notch. It scrolls at your pace or follows your voice, so you look at the camera while you read.</p><a class="btn lime" href="https://anirbanjgupta-star.github.io/notchtalk/">See NotchTalk</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Anirban Gupta. Free and open source under the <a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts/blob/main/LICENSE">MIT licence</a>: use it, change it, share it. Provided as is, without warranty. An independent project, not made or endorsed by Anthropic.</p>
+    <p>By Anirban Gupta: <a href="https://www.linkedin.com/in/anirbanjgupta/" rel="noopener noreferrer">LinkedIn</a> &middot; <a href="https://github.com/anirbanjgupta-star" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://github.com/anirbanjgupta-star/reading-back-ai-thoughts/issues">Questions and bugs</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "reading-back-ai-thoughts",
+  "version": "1.0.0",
+  "description": "Plays back your past Claude Code builds as a glowing 3D constellation, in one HTML page made on your own computer.",
+  "author": { "name": "Anirban Gupta" },
+  "homepage": "https://anirbanjgupta-star.github.io/reading-back-ai-thoughts/",
+  "repository": "https://github.com/anirbanjgupta-star/reading-back-ai-thoughts",
+  "license": "MIT",
+  "keywords": ["replay", "visualization", "transcripts"]
+}
